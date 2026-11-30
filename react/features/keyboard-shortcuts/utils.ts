@@ -44,7 +44,6 @@ export const getShortcutKey = (character: string, alt?: boolean, ctrl?: boolean)
 * @returns {string} - The keyboard key.
 */
 export const getKeyboardKey = (e: KeyboardEvent): string => {
-    // @ts-ignore
     const { altKey, code, key, shiftKey, type, which, ctrlKey } = e;
 
     // If alt is pressed a different char can be returned so this takes

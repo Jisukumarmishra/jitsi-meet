@@ -11,7 +11,6 @@ import { isE2EEOnInMeeting } from '../../../e2ee/functions';
 import LanguageSelector from '../../../subtitles/components/web/LanguageSelector';
 import { ChatTabs } from '../../constants';
 import { getFocusedTab } from '../../functions';
-// @ts-ignore
 import AbstractClosedCaptions, { AbstractProps } from '../AbstractClosedCaptions';
 
 import { SubtitlesMessagesContainer } from './SubtitlesMessagesContainer';
