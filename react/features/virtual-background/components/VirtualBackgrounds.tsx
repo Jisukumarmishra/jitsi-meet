@@ -25,7 +25,6 @@ import { IVirtualBackground } from '../reducer';
 
 import UploadImageButton from './UploadImageButton';
 import VirtualBackgroundPreview from './VirtualBackgroundPreview';
-/* eslint-enable lines-around-comment */
 
 interface IProps extends WithTranslation {
 
