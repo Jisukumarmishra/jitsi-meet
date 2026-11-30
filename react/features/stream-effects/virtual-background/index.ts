@@ -1,4 +1,3 @@
-/* eslint-disable lines-around-comment */
 import {
     createVirtualBackgroundV2FailedEvent,
     createVirtualBackgroundV2StartedEvent
@@ -16,7 +15,6 @@ import JitsiStreamBackgroundEffect from './JitsiStreamBackgroundEffect';
 import createTFLiteModule from './vendor/tflite/tflite';
 // @ts-ignore
 import createTFLiteSIMDModule from './vendor/tflite/tflite-simd';
-/* eslint-enable lines-around-comment */
 
 const models = {
     modelLandscape: 'libs/selfie_segmentation_landscape.tflite'

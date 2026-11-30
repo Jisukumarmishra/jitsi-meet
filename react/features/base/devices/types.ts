@@ -1,5 +1,3 @@
-/* eslint-disable lines-around-comment */
-
 /**
  * The permission status of a capture device, as reported by lib-jitsi-meet.
  */

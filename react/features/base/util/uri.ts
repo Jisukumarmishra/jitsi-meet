@@ -100,8 +100,6 @@ function _fixURIStringScheme(uri: string) {
             protocol = 'https:';
         }
 
-        /* eslint-disable no-param-reassign */
-
         uri = uri.substring(regex.lastIndex);
         if (uri.startsWith('//')) {
             // The specified URL was not a room name only, it contained an
@@ -109,7 +107,6 @@ function _fixURIStringScheme(uri: string) {
             uri = protocol + uri;
         }
 
-        /* eslint-enable no-param-reassign */
     }
 
     return uri;
@@ -145,7 +142,6 @@ export function getNormalizedRoomName(room?: string): string | undefined {
         return room;
     }
 
-    /* eslint-disable no-param-reassign */
     try {
         // We do not know if we get an already encoded string at this point
         // as different platforms do it differently, but we need a decoded one
@@ -163,7 +159,6 @@ export function getNormalizedRoomName(room?: string): string | undefined {
 
     // Only decoded and normalized strings can be lowercased properly.
     room = room?.toLowerCase();
-    /* eslint-enable no-param-reassign */
 
     return room;
 }
@@ -216,7 +211,7 @@ export function getLocationContextRoot({ pathname }: { pathname: string; }) {
 function _objectToURLParamsArray(obj = {}) {
     const params = [];
 
-    for (const key in obj) { // eslint-disable-line guard-for-in
+    for (const key in obj) {
         try {
             params.push(
                 `${key}=${encodeURIComponent(JSON.stringify(obj[key as keyof typeof obj]))}`);
@@ -246,7 +241,6 @@ function _objectToURLParamsArray(obj = {}) {
  * }}
  */
 export function parseStandardURIString(str: string) {
-    /* eslint-disable no-param-reassign */
 
     const obj: { [key: string]: any; } = {
         toString: _standardURIToString
@@ -331,8 +325,6 @@ export function parseStandardURIString(str: string) {
 
     // fragment
     obj.hash = str.startsWith('#') ? str : '';
-
-    /* eslint-enable no-param-reassign */
 
     return obj;
 }

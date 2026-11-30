@@ -296,7 +296,6 @@ function _conferenceFailed({ dispatch, getState }: IStore, next: Function, actio
             error.recoverable = true;
         }
 
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const [ _lobbyJid, lobbyWaitingForHost ] = error.params;
 
         const result = next(action);
