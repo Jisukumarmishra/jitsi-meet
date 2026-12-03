@@ -1,4 +1,5 @@
 import ReducerRegistry from '../base/redux/ReducerRegistry';
+import { TRANSCRIBER_LEFT } from '../transcribing/actionTypes';
 
 import {
     CLEAR_RECORDING_SESSIONS,
@@ -46,6 +47,9 @@ export interface IStartRecordingIntent {
      */
     recordingStarted?: boolean;
     transcription: boolean;
+
+    /** The transcriber disconnected before this start could be announced. */
+    transcriptionFailed?: boolean;
 }
 
 /**
@@ -172,6 +176,16 @@ ReducerRegistry.register<IRecordingState>(STORE_NAME,
                 ...state,
                 localRecordingRunning: action.running
             };
+
+        case TRANSCRIBER_LEFT:
+            if (action.abruptly && state.startRecordingIntent?.transcription) {
+                return {
+                    ...state,
+                    startRecordingIntent: { ...state.startRecordingIntent, transcriptionFailed: true }
+                };
+            }
+
+            return state;
 
         default:
             return state;

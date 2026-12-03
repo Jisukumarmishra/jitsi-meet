@@ -130,7 +130,7 @@ export function maybeNotifyRecordingStart(dispatch: IStore['dispatch'], getState
 
     // Derive transcription resolution from existing state.
     const transcriptionOn = isRecorderTranscriptionsRunning(state) || isTranscribing(state);
-    const transcriptionFailed = state['features/subtitles']._hasError;
+    const transcriptionFailed = intent?.transcriptionFailed || state['features/subtitles']._hasError;
     const transcriptionResolved = !wantsTranscription || transcriptionOn || transcriptionFailed;
 
     // Wait until all intended services have resolved.
