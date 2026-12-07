@@ -30,6 +30,12 @@ interface IProps {
      * The title to display in the dialog.
      */
     title?: string;
+
+    /**
+     * The arguments of the title, if it is a translation key with placeholders. A title which was translated already
+     * cannot always be translated again: i18next takes the text before a colon for a namespace and drops it.
+     */
+    titleArguments?: Record<string, string>;
 }
 
 /**
@@ -38,7 +44,7 @@ interface IProps {
  * @param {IProps} props - Component's props.
  * @returns {JSX}
  */
-const LeaveReasonDialog = ({ onClose, title }: IProps) => {
+const LeaveReasonDialog = ({ onClose, title, titleArguments }: IProps) => {
     const { classes } = useStyles();
     const { t } = useTranslation();
 
@@ -53,7 +59,7 @@ const LeaveReasonDialog = ({ onClose, title }: IProps) => {
             size = 'medium'
             testId = 'dialog.leaveReason'>
             <div className = { classes.dialog }>
-                {title ? <div className = { classes.text }>{t(title)}</div> : null}
+                {title ? <div className = { classes.text }>{t(title, titleArguments)}</div> : null}
             </div>
         </Dialog>
     );

@@ -75,6 +75,7 @@ import {
     conferenceFailed,
     conferenceWillLeave,
     createConference,
+    notifyTokenAuthFailed,
     setLocalSubject,
     setSubject,
     updateConferenceMetadata
@@ -648,14 +649,9 @@ function _connectionFailed({ dispatch, getState }: IStore, next: Function, actio
 
         _logJwtErrors(error.message, errors);
 
-        // do not show the notification when we will prompt the user
-        // for username and password
+        // The server refused the token, e.g. because it expired, and asks for a password instead.
         if (error.name === JitsiConnectionErrors.PASSWORD_REQUIRED) {
-            dispatch(showErrorNotification({
-                descriptionKey: errors ? 'dialog.tokenAuthFailedWithReasons' : 'dialog.tokenAuthFailed',
-                descriptionArguments: { reason: errors },
-                titleKey: 'dialog.tokenAuthFailedTitle'
-            }));
+            dispatch(notifyTokenAuthFailed(errors));
         }
     }
 

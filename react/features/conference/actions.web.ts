@@ -12,14 +12,16 @@ import logger from './logger';
  * Opens {@code LeaveReasonDialog}.
  *
  * @param {string} [title] - The dialog title.
+ * @param {Object} [titleArguments] - The arguments of the title, if it is a translation key with placeholders.
  *
  * @returns {Promise} Resolved when the dialog is closed.
  */
-export function openLeaveReasonDialog(title?: string) {
+export function openLeaveReasonDialog(title?: string, titleArguments?: Record<string, string>) {
     return (dispatch: IStore['dispatch']): Promise<void> => new Promise(resolve => {
         dispatch(openDialog('LeaveReasonDialog', LeaveReasonDialog, {
             onClose: resolve,
-            title
+            title,
+            titleArguments
         }));
     });
 }
