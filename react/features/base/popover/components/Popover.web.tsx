@@ -220,7 +220,6 @@ class Popover extends Component<IProps, IState> {
         window.addEventListener('keydown', this._onEscKey);
 
         if (this.props.trigger === 'click') {
-            // @ts-ignore
             window.addEventListener('click', this._onOutsideClick);
         }
     }
@@ -236,7 +235,6 @@ class Popover extends Component<IProps, IState> {
         window.removeEventListener('keydown', this._onEscKey);
 
         if (this.props.trigger === 'click') {
-            // @ts-ignore
             window.removeEventListener('click', this._onOutsideClick);
         }
     }

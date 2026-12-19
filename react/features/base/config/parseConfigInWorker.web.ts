@@ -37,12 +37,10 @@ self.onmessage = function(e) {
 export function parseConfigInWorker(configText: string): Promise<Object> {
     return new Promise((resolve, reject) => {
         const blob = new Blob([ WORKER_SCRIPT ]);
-        // @ts-ignore -- URL.createObjectURL/revokeObjectURL not typed in this ts-loader context
         const workerUrl = URL.createObjectURL(blob);
         const worker = new Worker(workerUrl);
 
         worker.onmessage = (e: MessageEvent) => {
-            // @ts-ignore
             URL.revokeObjectURL(workerUrl);
             worker.terminate();
 
@@ -54,7 +52,6 @@ export function parseConfigInWorker(configText: string): Promise<Object> {
         };
 
         worker.onerror = (err: ErrorEvent) => {
-            // @ts-ignore
             URL.revokeObjectURL(workerUrl);
             worker.terminate();
             reject(new Error(err.message));
