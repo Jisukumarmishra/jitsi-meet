@@ -172,7 +172,7 @@ function _parseCalendarEntry(event: any, knownDomains: string[]) {
  */
 function _getURLFromEvent(event: { description: string; location: string; notes: string; title: string;
     url: string; }, knownDomains: string[]) {
-    const linkTerminatorPattern = '[^\\s<>$]';
+    const linkTerminatorPattern = '[^\\s<>"$]';
     const urlRegExp
         = `http(s)?://(${knownDomains.join('|')})/${linkTerminatorPattern}+`;
     const schemeRegExp = `${APP_LINK_SCHEME}${linkTerminatorPattern}+`;
@@ -192,7 +192,8 @@ function _getURLFromEvent(event: { description: string; location: string; notes:
                 || _checkPattern(field, schemeRegExp, excludePattern);
 
             if (match) {
-                const url = parseURIString(match);
+                // A dot at the end, and any closing bracket or quote after it, belongs to the text around the URL.
+                const url = parseURIString(match.replace(/\.[.)\]']*$/, ''));
 
                 if (url) {
                     return url.toString();
